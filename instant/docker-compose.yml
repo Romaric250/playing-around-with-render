@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  mongo-db:
+    container_name: mongo-db
+    image: mongo:4.2
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - openhie
+
+  openhim-core:
+    container_name: openhim-core
+    image: jembi/openhim-core:latest
+    environment:
+      mongo_url: "mongodb://mongo-db/openhim"
+      mongo_atnaUrl: "mongodb://mongo-db/openhim"
+      NODE_ENV: "development"
+    ports:
+      - "8080:8080"
+      - "5000:5000"
+      - "5001:5001"
+    depends_on:
+      - mongo-db
+    networks:
+      - openhie
+
+  openhim-console:
+    container_name: openhim-console
+    image: jembi/openhim-console:latest
+    ports:
+      - "9000:80"
+    depends_on:
+      - openhim-core
+    networks:
+      - openhie
+
+networks:
+  openhie:
+    driver: bridge
+
+volumes:
+  mongo-data:

@@ -1,0 +1,15 @@
+# docker volume data folders
+**/data
+
+# vscode config
+.vscode
+
+# Docs
+docs
+
+# Dependency directories
+node_modules/
+.editorconfig
+
+# Don't override base image package.json
+package.json
